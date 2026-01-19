@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import styles from "./styles.module.css";
 
 interface TableRow {
@@ -9,15 +9,34 @@ interface TableRow {
   jobTitle: string;
 }
 
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+  status: "Active" | "Inactive";
+  joinDate: string;
+}
+
 interface DashboardProps {
   balance?: string;
 }
 
 function Dashboard({ balance = "$ 1,893.44" }: DashboardProps) {
+  const [activeTab, setActiveTab] = useState<"dashboard" | "users">("dashboard");
+
   const tableData: TableRow[] = [
     { id: 1, name: "Darlene Robertson", dateOfBirth: "02/07/1971", jobTitle: "Dog Trainer" },
     { id: 2, name: "Ronald Richards", dateOfBirth: "28/03/1968", jobTitle: "Marketing Head" },
     { id: 3, name: "Jenone Bell", dateOfBirth: "12/08/1985", jobTitle: "President of Sales" },
+  ];
+
+  const usersData: User[] = [
+    { id: 1, name: "Alice Johnson", email: "alice@knackline.com", role: "Admin", status: "Active", joinDate: "01/15/2023" },
+    { id: 2, name: "Bob Smith", email: "bob@knackline.com", role: "Manager", status: "Active", joinDate: "03/22/2023" },
+    { id: 3, name: "Carol Davis", email: "carol@knackline.com", role: "User", status: "Active", joinDate: "05/10/2023" },
+    { id: 4, name: "David Wilson", email: "david@knackline.com", role: "User", status: "Inactive", joinDate: "02/28/2023" },
+    { id: 5, name: "Emma Brown", email: "emma@knackline.com", role: "Manager", status: "Active", joinDate: "06/05/2023" },
   ];
 
   return (
@@ -84,51 +103,106 @@ function Dashboard({ balance = "$ 1,893.44" }: DashboardProps) {
 
       {/* Main Content */}
       <main className={styles.mainContent}>
-        {/* Account Summary Cards */}
-        <div className={styles.accountSummaryCards}>
-          <div className={styles.accountCard}>
-            <div className={styles.balanceAmount}>{balance}</div>
-            <button className={`${styles.btn} ${styles.btnSecondary}`}>
-              <span className={styles.btnLabel}>Transfer</span>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M4 4V9H4.58152M19.9381 11C19.446 7.05369 16.0796 4 12 4C8.64262 4 5.76829 6.06817 4.58152 9M4.58152 9H9M20 20V15H19.4185M19.4185 15C18.2317 17.9318 15.3574 20 12 20C7.92038 20 4.55399 16.9463 4.06189 13M19.4185 15H15" stroke="#545F71" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
-          </div>
-          <div className={styles.accountCard}>
-            <div className={styles.balanceAmount}>{balance}</div>
-            <button className={`${styles.btn} ${styles.btnPrimary}`}>
-              <span className={styles.btnLabel}>Add money</span>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12 6V12M12 12V18M12 12H18M12 12L6 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
-          </div>
+        {/* Tabs */}
+        <div className={styles.tabsContainer}>
+          <button
+            className={`${styles.tab} ${activeTab === "dashboard" ? styles.tabActive : ""}`}
+            onClick={() => setActiveTab("dashboard")}
+          >
+            Dashboard
+          </button>
+          <button
+            className={`${styles.tab} ${activeTab === "users" ? styles.tabActive : ""}`}
+            onClick={() => setActiveTab("users")}
+          >
+            Users
+          </button>
         </div>
 
-        {/* Table */}
-        <div className={styles.tableContainer}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th className={styles.tableHeader}>#</th>
-                <th className={styles.tableHeader}>Name</th>
-                <th className={styles.tableHeader}>Date of Birth</th>
-                <th className={styles.tableHeader}>Job Title</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tableData.map((row) => (
-                <tr key={row.id} className={styles.tableRow}>
-                  <td className={styles.tableCell}>{row.id}</td>
-                  <td className={styles.tableCell}>{row.name}</td>
-                  <td className={styles.tableCell}>{row.dateOfBirth}</td>
-                  <td className={styles.tableCell}>{row.jobTitle}</td>
+        {/* Dashboard Tab */}
+        {activeTab === "dashboard" && (
+          <>
+            {/* Account Summary Cards */}
+            <div className={styles.accountSummaryCards}>
+              <div className={styles.accountCard}>
+                <div className={styles.balanceAmount}>{balance}</div>
+                <button className={`${styles.btn} ${styles.btnSecondary}`}>
+                  <span className={styles.btnLabel}>Transfer</span>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 4V9H4.58152M19.9381 11C19.446 7.05369 16.0796 4 12 4C8.64262 4 5.76829 6.06817 4.58152 9M4.58152 9H9M20 20V15H19.4185M19.4185 15C18.2317 17.9318 15.3574 20 12 20C7.92038 20 4.55399 16.9463 4.06189 13M19.4185 15H15" stroke="#545F71" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+              <div className={styles.accountCard}>
+                <div className={styles.balanceAmount}>{balance}</div>
+                <button className={`${styles.btn} ${styles.btnPrimary}`}>
+                  <span className={styles.btnLabel}>Add money</span>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 6V12M12 12V18M12 12H18M12 12L6 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            {/* Table */}
+            <div className={styles.tableContainer}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th className={styles.tableHeader}>#</th>
+                    <th className={styles.tableHeader}>Name</th>
+                    <th className={styles.tableHeader}>Date of Birth</th>
+                    <th className={styles.tableHeader}>Job Title</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {tableData.map((row) => (
+                    <tr key={row.id} className={styles.tableRow}>
+                      <td className={styles.tableCell}>{row.id}</td>
+                      <td className={styles.tableCell}>{row.name}</td>
+                      <td className={styles.tableCell}>{row.dateOfBirth}</td>
+                      <td className={styles.tableCell}>{row.jobTitle}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+
+        {/* Users Tab */}
+        {activeTab === "users" && (
+          <div className={styles.tableContainer}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th className={styles.tableHeader}>#</th>
+                  <th className={styles.tableHeader}>Name</th>
+                  <th className={styles.tableHeader}>Email</th>
+                  <th className={styles.tableHeader}>Role</th>
+                  <th className={styles.tableHeader}>Status</th>
+                  <th className={styles.tableHeader}>Join Date</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {usersData.map((user) => (
+                  <tr key={user.id} className={styles.tableRow}>
+                    <td className={styles.tableCell}>{user.id}</td>
+                    <td className={styles.tableCell}>{user.name}</td>
+                    <td className={styles.tableCell}>{user.email}</td>
+                    <td className={styles.tableCell}>{user.role}</td>
+                    <td className={`${styles.tableCell} ${styles.statusCell}`}>
+                      <span className={`${styles.statusBadge} ${user.status === "Active" ? styles.statusActive : styles.statusInactive}`}>
+                        {user.status}
+                      </span>
+                    </td>
+                    <td className={styles.tableCell}>{user.joinDate}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </main>
     </div>
   );
