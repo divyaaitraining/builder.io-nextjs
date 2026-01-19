@@ -190,6 +190,50 @@
   max-width: 901px;
 }
 
+/* Tabs */
+.tabsContainer {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid #D1D5DB;
+  padding-bottom: 16px;
+}
+
+.tab {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #545F71;
+  font-family: Inter, -apple-system, Roboto, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: -0.32px;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.tab:hover {
+  color: #333D4B;
+}
+
+.tabActive {
+  color: #545F71;
+  font-weight: 600;
+}
+
+.tabActive::after {
+  content: "";
+  position: absolute;
+  bottom: -17px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #545F71;
+  border-radius: 1.5px;
+}
+
 /* Account Summary Cards */
 .accountSummaryCards {
   display: flex;
