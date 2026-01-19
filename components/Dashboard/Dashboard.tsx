@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import styles from "./styles.module.css";
 
 interface TableRow {
@@ -9,15 +9,34 @@ interface TableRow {
   jobTitle: string;
 }
 
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+  status: "Active" | "Inactive";
+  joinDate: string;
+}
+
 interface DashboardProps {
   balance?: string;
 }
 
 function Dashboard({ balance = "$ 1,893.44" }: DashboardProps) {
+  const [activeTab, setActiveTab] = useState<"dashboard" | "users">("dashboard");
+
   const tableData: TableRow[] = [
     { id: 1, name: "Darlene Robertson", dateOfBirth: "02/07/1971", jobTitle: "Dog Trainer" },
     { id: 2, name: "Ronald Richards", dateOfBirth: "28/03/1968", jobTitle: "Marketing Head" },
     { id: 3, name: "Jenone Bell", dateOfBirth: "12/08/1985", jobTitle: "President of Sales" },
+  ];
+
+  const usersData: User[] = [
+    { id: 1, name: "Alice Johnson", email: "alice@knackline.com", role: "Admin", status: "Active", joinDate: "01/15/2023" },
+    { id: 2, name: "Bob Smith", email: "bob@knackline.com", role: "Manager", status: "Active", joinDate: "03/22/2023" },
+    { id: 3, name: "Carol Davis", email: "carol@knackline.com", role: "User", status: "Active", joinDate: "05/10/2023" },
+    { id: 4, name: "David Wilson", email: "david@knackline.com", role: "User", status: "Inactive", joinDate: "02/28/2023" },
+    { id: 5, name: "Emma Brown", email: "emma@knackline.com", role: "Manager", status: "Active", joinDate: "06/05/2023" },
   ];
 
   return (
